@@ -8,18 +8,13 @@ import {
   ShieldCheck,
   Calendar,
   Folder,
-  Search,
   Code2,
   CheckCircle2,
   Sparkles,
   ArrowRight,
   Play,
   Lock,
-  FileText,
-  Check,
-  Copy,
-  Globe,
-  CornerDownLeft
+  Globe
 } from "lucide-react";
 
 // --- Liquid Glass & Product UI Styling ---
@@ -29,6 +24,8 @@ const GLASS_CARD =
   "backdrop-blur-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-all duration-300 rounded-xl";
 const CORAL_BTN =
   "bg-[#FF5D38] hover:bg-[#ff4921] text-white font-medium rounded-xl transition-all duration-200 shadow-lg shadow-[#FF5D38]/25 flex items-center justify-center gap-2";
+
+const CHAT_URL = "https://chat-angad-gpt-nexus.vercel.app/";
 
 export default function AngadGPTNexus() {
   // Hero Interactive Prompt State
@@ -53,7 +50,7 @@ export default function AngadGPTNexus() {
   return (
     <div className="min-h-screen bg-[#07080C] text-slate-100 font-sans selection:bg-[#FF5D38]/30 selection:text-[#FF5D38] overflow-x-hidden relative">
       
-      {/* Background Ambient Radial Glow matching Nexus Screenshot */}
+      {/* Background Ambient Radial Glow */}
       <div className="fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[-10%] w-[650px] h-[650px] bg-rose-900/25 rounded-full blur-[160px] animate-pulse" />
         <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-amber-900/15 rounded-full blur-[180px]" />
@@ -90,10 +87,12 @@ export default function AngadGPTNexus() {
               Auth token [optional]
             </button>
             <a
-              href="#download"
+              href={CHAT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className={`${CORAL_BTN} px-4 py-2 text-xs font-semibold`}
             >
-              Run Locally <ArrowRight className="w-3.5 h-3.5" />
+              Chat Now <ArrowRight className="w-3.5 h-3.5" />
             </a>
           </div>
         </div>
@@ -139,16 +138,26 @@ export default function AngadGPTNexus() {
             transition={{ duration: 0.5, delay: 0.3 }}
             className="flex flex-col sm:flex-row items-center justify-center gap-4"
           >
-            <button className={`${CORAL_BTN} w-full sm:w-auto px-8 py-3.5 text-sm font-semibold`}>
+            <a
+              href={CHAT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${CORAL_BTN} w-full sm:w-auto px-8 py-3.5 text-sm font-semibold`}
+            >
               <Play className="w-4 h-4 fill-current" /> Watch Product Demo
-            </button>
-            <button className={`${GLASS_CARD} w-full sm:w-auto px-8 py-3.5 text-sm font-semibold text-slate-200 hover:text-white flex items-center justify-center gap-2`}>
-              <Terminal className="w-4 h-4 text-[#FF5D38]" /> Run Locally
-            </button>
+            </a>
+            <a
+              href={CHAT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={`${GLASS_CARD} w-full sm:w-auto px-8 py-3.5 text-sm font-semibold text-slate-200 hover:text-white flex items-center justify-center gap-2`}
+            >
+              <Terminal className="w-4 h-4 text-[#FF5D38]" /> Chat Now
+            </a>
           </motion.div>
         </div>
 
-        {/* HERO VISUAL: Recreating the Actual Nexus Interface */}
+        {/* HERO VISUAL */}
         <motion.div
           initial={{ opacity: 0, scale: 0.96, y: 30 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
@@ -246,9 +255,14 @@ export default function AngadGPTNexus() {
                   placeholder="Send a message..."
                   className="w-full pl-4 pr-24 py-3.5 rounded-xl bg-slate-950/80 border border-blue-500/30 text-xs text-slate-300 placeholder-slate-500 focus:outline-none"
                 />
-                <button className={`absolute right-2 ${CORAL_BTN} px-5 py-2 text-xs`}>
+                <a
+                  href={CHAT_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`absolute right-2 ${CORAL_BTN} px-5 py-2 text-xs`}
+                >
                   Send
-                </button>
+                </a>
               </div>
               <div className="text-[10px] text-slate-500 font-mono mt-1.5 ml-1">
                 Press Enter to send, Shift+Enter for a new line.
@@ -503,7 +517,7 @@ export default function AngadGPTNexus() {
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#FF5D38]" /> Safe File Diffs & Tool Approval</li>
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#FF5D38]" /> Local Persistent Memory</li>
             </ul>
-            <button className="w-full py-3 rounded-xl border border-white/20 text-white font-semibold text-xs hover:bg-white/10 transition-all">Download Free</button>
+            <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" className="block w-full py-3 rounded-xl border border-white/20 text-white font-semibold text-xs text-center hover:bg-white/10 transition-all">Chat Now</a>
           </div>
 
           {/* Pro Tier */}
@@ -517,7 +531,7 @@ export default function AngadGPTNexus() {
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#FF5D38]" /> Nightly Cron Scheduler</li>
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#FF5D38]" /> Custom Local Tool Plugins</li>
             </ul>
-            <button className={`w-full py-3 ${CORAL_BTN} text-xs font-semibold`}>Get Started</button>
+            <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" className={`block w-full py-3 ${CORAL_BTN} text-xs text-center font-semibold`}>Chat Now</a>
           </div>
 
           {/* Developer Tier */}
@@ -530,7 +544,7 @@ export default function AngadGPTNexus() {
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#FF5D38]" /> Custom Model Fine-tuning</li>
               <li className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4 text-[#FF5D38]" /> Priority Support</li>
             </ul>
-            <button className="w-full py-3 rounded-xl border border-white/20 text-white font-semibold text-xs hover:bg-white/10 transition-all">Contact Sales</button>
+            <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" className="block w-full py-3 rounded-xl border border-white/20 text-white font-semibold text-xs text-center hover:bg-white/10 transition-all">Contact Sales</a>
           </div>
         </div>
       </section>
@@ -545,8 +559,8 @@ export default function AngadGPTNexus() {
             <span>AngadGPT Nexus © 2026</span>
           </div>
           <div className="flex items-center gap-6">
+            <a href={CHAT_URL} target="_blank" rel="noopener noreferrer" className="hover:text-slate-300 transition-colors">Launch Chat App</a>
             <a href="#" className="hover:text-slate-300 transition-colors">Documentation</a>
-            <a href="#" className="hover:text-slate-300 transition-colors">Privacy</a>
             <a href="#" className="hover:text-slate-300 transition-colors">GitHub Repository</a>
           </div>
         </div>
