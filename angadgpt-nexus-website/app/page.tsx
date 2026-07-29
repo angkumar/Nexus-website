@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
+import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Terminal,
@@ -83,9 +84,27 @@ export default function AngadGPTNexus() {
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               online
             </div>
-            <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-400">
-              Auth token [optional]
-            </button>
+            <Show when="signed-out">
+              <SignInButton mode="redirect">
+                <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                  Sign in
+                </button>
+              </SignInButton>
+              <SignUpButton mode="redirect">
+                <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-[#FF5D38]/30 bg-[#FF5D38]/10 text-[#FF5D38] hover:bg-[#FF5D38]/20 transition-colors">
+                  Sign up
+                </button>
+              </SignUpButton>
+            </Show>
+            <Show when="signed-in">
+              <UserButton
+                appearance={{
+                  elements: {
+                    avatarBox: "w-8 h-8",
+                  },
+                }}
+              />
+            </Show>
             <a
               href={CHAT_URL}
               target="_blank"
