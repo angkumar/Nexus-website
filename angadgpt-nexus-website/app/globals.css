@@ -1,8 +1,11 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  color-scheme: dark;
+  --background: #0b0b0b;
+  --foreground: #ececea;
+  --muted: #a3a3a0;
+  --line: rgba(255, 255, 255, 0.16);
 }
 
 @theme inline {
@@ -12,15 +15,241 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
+  margin: 0;
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: #f5f5f3; color: #080808; }
+
+/* The landing page uses a deliberately quiet, editorial visual system. */
+.nexus-site {
+  --background: #0b0b0b;
+  --foreground: #ececea;
+  background: #0b0b0b !important;
+  color: #ececea !important;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.nexus-site .site-ambient { display: none; }
+.nexus-site nav {
+  position: sticky !important;
+  inset: 0 auto auto !important;
+  background: rgba(8, 8, 8, .92) !important;
+  backdrop-filter: blur(16px) !important;
+  border-color: var(--line) !important;
+}
+.nexus-site nav > div {
+  max-width: 1440px !important;
+  height: 76px !important;
+  padding-inline: clamp(22px, 5vw, 80px) !important;
+}
+.nexus-site nav > div > div:first-child > div {
+  background: #f5f5f3 !important;
+  color: #080808 !important;
+  border-radius: 50% !important;
+  box-shadow: none !important;
+}
+.nexus-site nav a,
+.nexus-site nav button { text-decoration: none; }
+.nexus-site nav > div > div:nth-child(2) { gap: 28px !important; }
+.nexus-site nav > div > div:nth-child(2) a {
+  color: #a3a3a0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: .08em !important;
+}
+.nexus-site nav > div > div:nth-child(2) a:hover { color: #fff !important; }
+.nexus-site nav > div > div:last-child { gap: 14px !important; }
+.nexus-site nav > div > div:last-child > div:first-child { display: none !important; }
+.nexus-site nav button {
+  border: 1px solid var(--line) !important;
+  background: transparent !important;
+  color: #f5f5f3 !important;
+  border-radius: 999px !important;
+  padding: 9px 15px !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+}
+.nexus-site nav a[class*="bg-white"] {
+  padding: 11px 18px !important;
+  font-size: 12px !important;
+}
+
+.nexus-site section {
+  max-width: none !important;
+  padding-inline: clamp(22px, 7vw, 112px) !important;
+}
+.nexus-site > section:first-of-type {
+  max-width: 1440px !important;
+  margin-inline: auto !important;
+  padding-top: clamp(80px, 10vw, 132px) !important;
+  padding-bottom: 76px !important;
+}
+.nexus-site > section:first-of-type > div:first-child {
+  max-width: 1040px !important;
+  margin-bottom: 56px !important;
+  text-align: left !important;
+}
+.nexus-site > section:first-of-type > div:first-child > div:first-child {
+  padding: 0 !important;
+  margin-bottom: 24px !important;
+  border: 0 !important;
+  background: none !important;
+  color: #a3a3a0 !important;
+  font-family: Arial, Helvetica, sans-serif !important;
+  font-size: 11px !important;
+  letter-spacing: .14em !important;
+}
+.nexus-site > section:first-of-type > div:first-child > div:first-child svg { display: none; }
+.nexus-site h1 {
+  max-width: 1020px;
+  margin: 0 0 24px !important;
+  font-size: clamp(48px, 6.2vw, 82px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.065em !important;
+  line-height: 1.02 !important;
+  color: #f5f5f3 !important;
+}
+.nexus-site h1 br { display: none; }
+.nexus-site h1 span {
+  color: #f5f5f3 !important;
+  background: none !important;
+  -webkit-text-fill-color: #f5f5f3 !important;
+}
+.nexus-site > section:first-of-type > div:first-child > p {
+  max-width: 600px !important;
+  margin: 0 0 28px !important;
+  color: #a9a9a6 !important;
+  font-size: clamp(15px, 1.45vw, 18px) !important;
+  line-height: 1.6 !important;
+}
+.nexus-site > section:first-of-type > div:first-child > div:last-child { justify-content: flex-start !important; }
+.nexus-site a[class*="bg-white"] {
+  min-height: 46px;
+  padding: 13px 22px !important;
+  border-radius: 6px !important;
+  background: #f5f5f3 !important;
+  color: #080808 !important;
+  box-shadow: none !important;
+  font-size: 13px !important;
+}
+.nexus-site a[class*="bg-white"]:hover { background: #d8d8d5 !important; }
+.nexus-site a[class*="border-white"] {
+  border: 1px solid rgba(255,255,255,.36) !important;
+  background: transparent !important;
+  color: #f5f5f3 !important;
+}
+
+.nexus-site > section:first-of-type > div:last-child {
+  max-width: 1160px !important;
+  margin: 0 auto !important;
+  padding: clamp(18px, 3vw, 38px) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px !important;
+  background: #101010 !important;
+  box-shadow: none !important;
+}
+.nexus-site [class*="rounded-2xl"],
+.nexus-site [class*="rounded-xl"] { border-radius: 8px !important; }
+.nexus-site [class*="shadow-"] { box-shadow: none !important; }
+.nexus-site [class*="backdrop-blur"] { backdrop-filter: none !important; }
+.nexus-site [class*="text-[#FF5D38]"],
+.nexus-site [class*="text-emerald-"],
+.nexus-site [class*="text-blue-"],
+.nexus-site [class*="text-purple-"],
+.nexus-site [class*="text-cyan-"] { color: #d0d0cd !important; }
+.nexus-site [class*="bg-[#FF5D38]"],
+.nexus-site [class*="bg-blue-"],
+.nexus-site [class*="bg-emerald-"],
+.nexus-site [class*="bg-purple-"],
+.nexus-site [class*="bg-rose-"],
+.nexus-site [class*="bg-amber-"],
+.nexus-site [class*="bg-indigo-"] { background-color: #222 !important; }
+.nexus-site [class*="border-[#FF5D38]"],
+.nexus-site [class*="border-blue-"],
+.nexus-site [class*="border-emerald-"],
+.nexus-site [class*="border-rose-"] { border-color: var(--line) !important; }
+.nexus-site input {
+  border-color: rgba(255,255,255,.2) !important;
+  background: #090909 !important;
+}
+
+.nexus-site > section:nth-of-type(2) {
+  padding-top: 70px !important;
+  padding-bottom: 70px !important;
+  border-color: var(--line) !important;
+  background: #111 !important;
+}
+.nexus-site blockquote {
+  max-width: 920px !important;
+  font-size: clamp(28px, 4vw, 46px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.055em !important;
+  line-height: 1.08 !important;
+}
+.nexus-site blockquote span { color: #f5f5f3 !important; }
+.nexus-site #demo,
+.nexus-site #features,
+.nexus-site #pricing { padding-top: 88px !important; padding-bottom: 88px !important; }
+.nexus-site h2 {
+  font-size: clamp(32px, 4vw, 48px) !important;
+  font-weight: 500 !important;
+  letter-spacing: -.06em !important;
+  line-height: 1.05 !important;
+}
+.nexus-site h3 { font-weight: 500 !important; letter-spacing: -.025em; }
+.nexus-site #demo > div:first-child,
+.nexus-site #features > div:first-child,
+.nexus-site #pricing > div:first-child { text-align: left !important; margin-left: 0 !important; }
+.nexus-site #demo > div:last-child,
+.nexus-site #features > div:last-child,
+.nexus-site #pricing > div:last-child { margin-left: 0 !important; }
+.nexus-site #demo > div:last-child,
+.nexus-site section > div[class*="border-white/"] {
+  background: #101010 !important;
+  border-color: var(--line) !important;
+  box-shadow: none !important;
+}
+.nexus-site button[class*="bg-"] {
+  border-radius: 999px !important;
+  background: transparent !important;
+  color: #aaa !important;
+}
+.nexus-site button[class*="bg-"]:hover { color: #fff !important; }
+.nexus-site #features > div:last-child > div,
+.nexus-site #pricing > div:last-child > div {
+  background: #101010 !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 10px !important;
+  padding: 28px !important;
+}
+.nexus-site #features > div:last-child > div > div:first-child {
+  background: transparent !important;
+  color: #f5f5f3 !important;
+}
+.nexus-site #pricing > div:last-child > div:nth-child(2) { background: #181818 !important; }
+.nexus-site #pricing > div:last-child > div > div:first-child { color: #bdbdb9 !important; }
+.nexus-site #pricing > div:last-child > div > div.absolute { display: none; }
+.nexus-site footer {
+  padding-top: 32px !important;
+  padding-bottom: 32px !important;
+  background: #080808 !important;
+  border-color: var(--line) !important;
+}
+.nexus-site footer > div { max-width: 1440px !important; padding-inline: clamp(22px, 7vw, 112px) !important; }
+.nexus-site footer a:hover { color: white !important; }
+.nexus-site [class*="animate-"] { animation: none !important; }
+
+@media (max-width: 700px) {
+  .nexus-site nav > div { height: 66px !important; }
+  .nexus-site nav > div > div:nth-child(2) { display: none !important; }
+  .nexus-site nav > div > div:last-child { gap: 8px !important; }
+  .nexus-site nav button { padding: 8px 11px !important; }
+  .nexus-site > section:first-of-type { padding-top: 76px !important; padding-bottom: 56px !important; }
+  .nexus-site > section:first-of-type > div:first-child { margin-bottom: 48px !important; }
+  .nexus-site #demo, .nexus-site #features, .nexus-site #pricing { padding-top: 64px !important; padding-bottom: 64px !important; }
+  .nexus-site footer > div { align-items: flex-start !important; }
 }

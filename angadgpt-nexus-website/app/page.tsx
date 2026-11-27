@@ -5,7 +5,6 @@ import { SignInButton, SignUpButton, Show, UserButton } from "@clerk/nextjs";
 import { motion, AnimatePresence } from "framer-motion";
 import {
   Terminal,
-  Cpu,
   ShieldCheck,
   Calendar,
   Folder,
@@ -18,13 +17,13 @@ import {
   Globe
 } from "lucide-react";
 
-// --- Liquid Glass & Product UI Styling ---
+// --- Minimal monochrome UI styling ---
 const GLASS_PANEL =
-  "backdrop-blur-2xl bg-[#0B0D13]/70 border border-white/10 shadow-[0_16px_48px_rgba(0,0,0,0.6)] rounded-2xl relative overflow-hidden";
+  "border border-white/15 rounded-2xl relative overflow-hidden";
 const GLASS_CARD =
-  "backdrop-blur-lg bg-white/[0.03] hover:bg-white/[0.06] border border-white/10 transition-all duration-300 rounded-xl";
+  "border border-white/15 transition-colors duration-200 rounded-xl";
 const CORAL_BTN =
-  "bg-[#FF5D38] hover:bg-[#ff4921] text-white font-medium rounded-xl transition-all duration-200 shadow-lg shadow-[#FF5D38]/25 flex items-center justify-center gap-2";
+  "bg-white text-black font-medium rounded-full transition-colors duration-200 flex items-center justify-center gap-2";
 
 const CHAT_URL = "https://chat-angad-gpt-nexus.vercel.app/";
 
@@ -49,10 +48,10 @@ export default function AngadGPTNexus() {
   const [activeDemoTab, setActiveDemoTab] = useState<"diff" | "json" | "chat">("diff");
 
   return (
-    <div className="min-h-screen bg-[#07080C] text-slate-100 font-sans selection:bg-[#FF5D38]/30 selection:text-[#FF5D38] overflow-x-hidden relative">
+    <div className="nexus-site min-h-screen bg-[#07080C] text-slate-100 font-sans overflow-x-hidden relative">
       
       {/* Background Ambient Radial Glow */}
-      <div className="fixed inset-0 pointer-events-none z-0">
+      <div aria-hidden="true" className="site-ambient fixed inset-0 pointer-events-none z-0">
         <div className="absolute top-[-10%] left-[-10%] w-[650px] h-[650px] bg-rose-900/25 rounded-full blur-[160px] animate-pulse" />
         <div className="absolute top-[20%] left-[10%] w-[500px] h-[500px] bg-amber-900/15 rounded-full blur-[180px]" />
         <div className="absolute top-[10%] right-[-5%] w-[600px] h-[600px] bg-indigo-950/40 rounded-full blur-[170px]" />
@@ -84,27 +83,40 @@ export default function AngadGPTNexus() {
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
               online
             </div>
-            <Show when="signed-out">
-              <SignInButton mode="redirect">
-                <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+            {process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ? (
+              <>
+                <Show when="signed-out">
+                  <SignInButton mode="redirect">
+                    <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-white/10 bg-white/5 text-slate-300 hover:text-white hover:bg-white/10 transition-colors">
+                      Sign in
+                    </button>
+                  </SignInButton>
+                  <SignUpButton mode="redirect">
+                    <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-[#FF5D38]/30 bg-[#FF5D38]/10 text-[#FF5D38] hover:bg-[#FF5D38]/20 transition-colors">
+                      Sign up
+                    </button>
+                  </SignUpButton>
+                </Show>
+                <Show when="signed-in">
+                  <UserButton
+                    appearance={{
+                      elements: {
+                        avatarBox: "w-8 h-8",
+                      },
+                    }}
+                  />
+                </Show>
+              </>
+            ) : (
+              <>
+                <button disabled className="text-xs font-mono px-3 py-1.5 rounded-full border border-white/10 text-slate-300 disabled:opacity-60">
                   Sign in
                 </button>
-              </SignInButton>
-              <SignUpButton mode="redirect">
-                <button className="text-xs font-mono px-3 py-1.5 rounded-lg border border-[#FF5D38]/30 bg-[#FF5D38]/10 text-[#FF5D38] hover:bg-[#FF5D38]/20 transition-colors">
+                <button disabled className="text-xs font-mono px-3 py-1.5 rounded-full border border-white/10 text-slate-300 disabled:opacity-60">
                   Sign up
                 </button>
-              </SignUpButton>
-            </Show>
-            <Show when="signed-in">
-              <UserButton
-                appearance={{
-                  elements: {
-                    avatarBox: "w-8 h-8",
-                  },
-                }}
-              />
-            </Show>
+              </>
+            )}
             <a
               href={CHAT_URL}
               target="_blank"
